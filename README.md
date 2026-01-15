@@ -31,12 +31,60 @@ The token mints a fixed initial supply to the deployer and then relies on the st
 ## 🚀 Getting Started
 
 ### Prerequisites
-1.  **Install Foundry**
-2.  **An Alchemy or Infura RPC URL** for Sepolia (or another testnet).
-3.  **A keystore-based deployer account** (no raw private keys in code or `.env`).
+1. **Install Foundry**
+2. **An Alchemy or Infura RPC URL** for Sepolia (or another testnet).
+3. **A keystore-based deployer account** (no raw private keys in code or `.env`).
 
 ### Installation
 Clone the repo:
-```bash
-git clone [https://github.com/consigli3r3/a-custom-erc-20-token.git](https://github.com/consigli3r3/a-custom-erc-20-token.git)
-cd a-custom-erc-20-token
+`git clone https://github.com/consigli3r3/a-custom-erc-20-token.git`
+`cd a-custom-erc-20-token`
+
+Install dependencies:
+`make install` # or: `forge install`
+
+### Environment Setup
+Create a `.env` file and add:
+SEPOLIA_RPC_URL=your_rpc_url
+ACCOUNT=your_keystore_account_name
+ETHERSCAN_API_KEY=your_etherscan_api_key
+
+---
+
+## 🧪 Testing & Quality Control
+This project uses Foundry’s testing framework to validate ERC20 behavior and edge cases.
+
+**Run All Tests:**
+`make test` # or: `forge test`
+
+**Check Coverage:**
+`forge coverage`
+
+**Gas Snapshots:**
+`make snapshot`
+
+---
+
+## 📦 Deployment Guide
+A `Makefile` (or direct Foundry commands) is used to simplify deployment.
+
+### Local Deployment (Anvil)
+1. Start a local blockchain:
+   `make anvil`
+2. Deploy the contract:
+   `make deploy`
+   *This typically runs a Foundry script like `DeployOurToken.s.sol` to deploy OurToken with an initial supply.*
+
+### Testnet Deployment (Sepolia)
+To deploy to Sepolia and verify the contract on Etherscan:
+`make deploy ARGS="--network sepolia"`
+
+Internally, this will expand to a `forge script` command using your keystore-based `ACCOUNT`, `SEPOLIA_RPC_URL`, and `ETHERSCAN_API_KEY` to broadcast and verify the OurToken contract on the selected network.
+
+---
+
+## 📚 Learning Context
+This repository is part of a broader journey through **Cyfrin Updraft’s** Solidity & Foundry track, focusing on:
+* Understanding standard ERC20 tokens
+* Writing solid unit tests for transfers and allowances
+* Safely deploying contracts using encrypted keystores and Foundry scripts
