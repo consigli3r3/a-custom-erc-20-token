@@ -42,10 +42,7 @@ contract OurTokenTest is Test {
 
         assertEq(ourToken.balanceOf(alice), transferAmount);
         assertEq(ourToken.balanceOf(bob), STARTING_BALANCE - transferAmount);
-        assertEq(
-            ourToken.allowance(bob, alice),
-            initalAllowance - transferAmount
-        );
+        assertEq(ourToken.allowance(bob, alice), initalAllowance - transferAmount);
     }
 
     // Test transfers to zero address should revert
